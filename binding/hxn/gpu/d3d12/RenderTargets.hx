@@ -2,9 +2,8 @@
 package hxn.gpu.d3d12;
 
 /**
-	A 2D texture in the default heap.
 	`RenderTargets` collects the attachments of a pass: render targets in order, and an optional
-	depth target. `CommandList.set_render_targets` renders into them.
+	depth target. `CommandList.setRenderTargets` renders into them.
 **/
 @:build(hxn.Log.bind())
 class RenderTargets {

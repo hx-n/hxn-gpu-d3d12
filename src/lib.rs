@@ -1120,9 +1120,8 @@ impl Buffer {
     }
 }
 
-/// A 2D texture in the default heap.
 /// `RenderTargets` collects the attachments of a pass: render targets in order, and an optional
-/// depth target. `CommandList.set_render_targets` renders into them.
+/// depth target. `CommandList.setRenderTargets` renders into them.
 #[hxn::interface]
 pub struct RenderTargets {
     colors: Vec<(D3D12_CPU_DESCRIPTOR_HANDLE, Option<[f32; 4]>)>,
@@ -1181,6 +1180,7 @@ impl RenderTargets {
     }
 }
 
+/// A 2D texture in the default heap.
 #[hxn::interface]
 pub struct Texture {
     resource: Shared<ID3D12Resource>,

@@ -349,7 +349,7 @@
     },
     {
       "name": "RenderTargets",
-      "docs": "A 2D texture in the default heap.\n`RenderTargets` collects the attachments of a pass: render targets in order, and an optional\ndepth target. `CommandList.set_render_targets` renders into them.",
+      "docs": "`RenderTargets` collects the attachments of a pass: render targets in order, and an optional\ndepth target. `CommandList.setRenderTargets` renders into them.",
       "methods": [
         {
           "name": "create",
@@ -381,6 +381,7 @@
     },
     {
       "name": "Texture",
+      "docs": "A 2D texture in the default heap.",
       "methods": [
         {
           "name": "width",
