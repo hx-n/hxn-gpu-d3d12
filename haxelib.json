@@ -1,11 +1,12 @@
 {
   "name": "hxn-gpu-d3d12",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Direct3D 12 for Haxe: devices, resources, root signatures, pipeline states and command lists with explicit resource barriers",
   "url": "https://github.com/hx-n/hxn-gpu-d3d12",
   "license": "Apache",
   "tags": ["d3d12", "direct3d", "gpu", "haxe", "graphics", "compute", "hlsl", "windows", "native", "hxcpp", "hashlink", "cross"],
   "contributors": ["darmie", "rayzor"],
-  "releasenote": "Draw into several color targets in one pass, and test and write depth.",
-  "dependencies": { "hxn": "0.3.9" }
+  "releasenote": "Depends on hxn with no version, so haxelib takes a dev link to hxn or the installed hxn, and lists the hxn that generated it, 0.3.18, which hxn.Bind.lib compares with the hxn in use. Needs hxn 0.3.18.",
+  "hxn": { "version": "0.3.18" },
+  "dependencies": { "hxn": "" }
 }

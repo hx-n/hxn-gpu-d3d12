@@ -2,11 +2,11 @@
   "inputs": [
     {
       "path": "Cargo.lock",
-      "sha256": "7b7bcc9243865f1cdb500ae3873e385ea674ab688f874750864014cfe6cab4c4"
+      "sha256": "73ee571c8074af09613a901fdbc1cf7703384ad84381628d2c32e1cabf0c5210"
     },
     {
       "path": "Cargo.toml",
-      "sha256": "11b3be0d46384a744124c1c7df31be48f2563d7aebd43a00e467344b8badce20"
+      "sha256": "1ab71454f116f9caeac0083bacf71f71774f167f501273ff2f00468bf34b518b"
     }
   ],
   "packages": [
@@ -23,42 +23,42 @@
     },
     {
       "name": "hxn",
-      "version": "0.3.9",
+      "version": "0.3.18",
       "license": "Apache-2.0",
       "repository": "https://github.com/hx-n/hxn",
-      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.9#562fc8b8bd214c7339baeea92c7aa7c0b7bffc9b",
+      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.18#a4e6b8d168e0068bfde42d4d3ea812bf58411256",
       "files": [
-        "licenses/hxn-0.3.9/LICENSE"
+        "licenses/hxn-0.3.18/LICENSE"
       ]
     },
     {
       "name": "hxn-abi",
-      "version": "0.3.9",
+      "version": "0.3.18",
       "license": "Apache-2.0",
       "repository": "https://github.com/hx-n/hxn",
-      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.9#562fc8b8bd214c7339baeea92c7aa7c0b7bffc9b",
+      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.18#a4e6b8d168e0068bfde42d4d3ea812bf58411256",
       "files": [
-        "licenses/hxn-abi-0.3.9/LICENSE"
+        "licenses/hxn-abi-0.3.18/LICENSE"
       ]
     },
     {
       "name": "hxn-future",
-      "version": "0.3.9",
+      "version": "0.3.18",
       "license": "Apache-2.0",
       "repository": "https://github.com/hx-n/hxn",
-      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.9#562fc8b8bd214c7339baeea92c7aa7c0b7bffc9b",
+      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.18#a4e6b8d168e0068bfde42d4d3ea812bf58411256",
       "files": [
-        "licenses/hxn-future-0.3.9/LICENSE"
+        "licenses/hxn-future-0.3.18/LICENSE"
       ]
     },
     {
       "name": "hxn-macros",
-      "version": "0.3.9",
+      "version": "0.3.18",
       "license": "Apache-2.0",
       "repository": "https://github.com/hx-n/hxn",
-      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.9#562fc8b8bd214c7339baeea92c7aa7c0b7bffc9b",
+      "source": "git+https://github.com/hx-n/hxn.git?tag=v0.3.18#a4e6b8d168e0068bfde42d4d3ea812bf58411256",
       "files": [
-        "licenses/hxn-macros-0.3.9/LICENSE"
+        "licenses/hxn-macros-0.3.18/LICENSE"
       ]
     },
     {

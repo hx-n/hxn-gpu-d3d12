@@ -25,7 +25,7 @@ package hxn.gpu.d3d12;
 <include name="${GPU_D3D12_LINK}" if="GPU_D3D12_LINK"/>
 <section if="emscripten hxn_threads">
 	<compiler id="emscripten"><flag value="-pthread"/></compiler>
-	<linker id="exe"><flag value="-pthread"/><flag value="-sPTHREAD_POOL_SIZE=8"/><flag value="-sALLOW_MEMORY_GROWTH=1"/><flag value="-sPROXY_TO_PTHREAD"/><flag value="-sEXIT_RUNTIME=1"/></linker>
+	<linker id="exe"><flag value="-pthread"/><flag value="-sPTHREAD_POOL_SIZE=8"/><flag value="-sALLOW_MEMORY_GROWTH=1"/><flag value="-sPROXY_TO_PTHREAD"/><flag value="-sEXIT_RUNTIME=1"/><flag value="-Wl,--allow-multiple-definition"/></linker>
 </section>
 ')
 @:noCompletion class HxnGpuD3d12Native {
