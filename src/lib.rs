@@ -7,7 +7,7 @@
 
 use std::ffi::{CString, c_void};
 use std::mem::ManuallyDrop;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock, mpsc};
 
 use hxn_future::Future;
 use windows::Win32::Foundation::{HANDLE, HWND, RECT};
@@ -468,6 +468,7 @@ impl Factory {
                 queue: Shared(queue),
                 fence: Shared(fence),
                 signalled: Mutex::new(0),
+                waiter: OnceLock::new(),
             }),
         })
     }
@@ -479,6 +480,45 @@ struct DeviceShared {
     fence: Shared<ID3D12Fence>,
     // The last fence value signalled; submits take the next one under this lock.
     signalled: Mutex<u64>,
+    // Sends `Device.execute`'s work to the thread that waits for it, started by the first.
+    waiter: OnceLock<mpsc::Sender<Executed>>,
+}
+
+// Work from `Device.execute`: the fence value it signals, the command list it keeps alive, and
+// the future that settles when the fence reaches that value.
+struct Executed {
+    shared: Arc<DeviceShared>,
+    value: u64,
+    recorded: Arc<Recorded>,
+    completer: hxn_future::Completer<()>,
+}
+
+impl Executed {
+    fn wait(self) {
+        let waited = wait(&self.shared, self.value);
+        drop(self.recorded);
+        match waited {
+            Ok(()) => self.completer.resolve(()),
+            Err(e) => self.completer.reject(e),
+        };
+    }
+}
+
+impl DeviceShared {
+    // One thread waits for every execute's fence value, in submission order, which is the order
+    // the queue reaches them in. A thread for each execute would make the driver set up
+    // per-thread state for every frame. The thread ends when the device's last object is dropped.
+    fn waiter(&self) -> Result<&mpsc::Sender<Executed>, String> {
+        if let Some(sender) = self.waiter.get() {
+            return Ok(sender);
+        }
+        let (sender, receiver) = mpsc::channel::<Executed>();
+        std::thread::Builder::new()
+            .name("hxn-gpu-d3d12 fences".into())
+            .spawn(move || receiver.into_iter().for_each(Executed::wait))
+            .map_err(|e| format!("starting the thread that waits for the GPU: {e}"))?;
+        Ok(self.waiter.get_or_init(|| sender))
+    }
 }
 
 /// A device and its direct queue; every other object comes from one.
@@ -950,14 +990,20 @@ impl Device {
 
     /// Closes and executes `commands`. The future settles when the GPU has finished them.
     pub fn execute(&self, commands: &mut CommandList) -> Result<Future<()>, String> {
+        let waiter = self.shared.waiter()?;
         let (value, recorded) = self.execute_fenced(commands)?;
-        let shared = self.shared.clone();
+        let (completer, future) = hxn_future::pending();
         // The command list and allocator stay alive until the fence reaches `value`.
-        Ok(hxn_future::spawn_blocking(move || {
-            let waited = wait(&shared, value);
-            drop(recorded);
-            waited
-        }))
+        let executed = Executed {
+            shared: self.shared.clone(),
+            value,
+            recorded,
+            completer,
+        };
+        if let Err(mpsc::SendError(executed)) = waiter.send(executed) {
+            executed.wait();
+        }
+        Ok(future)
     }
 }
 
